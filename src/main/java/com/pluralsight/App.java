@@ -4,16 +4,22 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class App {
 
     public static void main(String[] args)  {
-        ArrayList<Item> items = getItems();
+        HashMap<String, Item> items = getItems();
+        String itemName = "Hammer";
+        Item foundItem = items.get(itemName);
+        System.out.println(foundItem);
+
         printItems(items);
     }
 
-    public static ArrayList<Item> getItems() {
-        ArrayList<Item> items = new ArrayList<Item>();
+    public static HashMap<String, Item> getItems() {
+        HashMap<String,Item> items = new HashMap<>();
+
         try {
             FileReader fileReader = new FileReader("inventory.csv");
             BufferedReader bufferedReader = new BufferedReader(fileReader);
@@ -25,7 +31,7 @@ public class App {
                 currentItem.setItemId(Integer.parseInt(itemAttributes[0]));
                 currentItem.setName(itemAttributes[1]);
                 currentItem.setPrice(Double.parseDouble(itemAttributes[2]));
-                items.add(currentItem);
+                items.put(currentItem.getName() ,currentItem);
             }
             bufferedReader.close();
         } catch (IOException e) {
@@ -35,8 +41,8 @@ public class App {
         return items;
     }
 
-    public static void printItems(ArrayList<Item> items){
-        for(Item item: items) {
+    public static void printItems(HashMap<String, Item> items){
+        for(Item item: items.values()) {
             System.out.println("{ Item name: " + item.getName() + ", ID: " + item.getItemId() + ", Price: $" +
                     item.getPrice() + " }");
         }

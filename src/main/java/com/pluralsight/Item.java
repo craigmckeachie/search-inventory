@@ -32,11 +32,16 @@ public class Item {
         this.price = price;
     }
 
-
-
     public void createItem(String name, int id, double price){
 
     }
 
-
+    @Override
+    public String toString() {
+        return "Item{" +
+                "name='" + name + '\'' +
+                ", itemId=" + itemId +
+                ", price=" + price +
+                '}';
+    }
 }
